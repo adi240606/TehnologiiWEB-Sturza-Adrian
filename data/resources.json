@@ -1,0 +1,30 @@
+[
+    {
+        "name": "Biblioteca Centrală",
+        "type": "Studiu",
+        "location": "Corp A, Etaj 2",
+        "program": "08:00 - 20:00",
+        "tags": ["liniște", "cărți", "wifi"]
+    },
+    {
+        "name": "Cantina Studențească",
+        "type": "Masă",
+        "location": "Lângă Căminul C1",
+        "program": "11:00 - 18:00",
+        "tags": ["mâncare", "ieftin", "social"]
+    },
+    {
+        "name": "Sala de Lectură 24/7",
+        "type": "Studiu",
+        "location": "Corp C, Parter",
+        "program": "Non-stop",
+        "tags": ["studiu nocturn", "prize", "liniște"]
+    },
+    {
+        "name": "Teren Sport",
+        "type": "Recreere",
+        "location": "Exterior, zona vest",
+        "program": "07:00 - 22:00",
+        "tags": ["sport", "aer liber"]
+    }
+]

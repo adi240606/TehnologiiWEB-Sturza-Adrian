@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Info Hub - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f4f4; color: #333; }
+        
+        nav { background: #333; padding: 1rem; text-align: center; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #ff4d4d; }
+
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1523050853064-db863c099391?auto=format&fit=crop&w=1500') no-repeat center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center;
+        }
+
+        .container { padding: 40px 10%; }
+        .filter-section { margin-bottom: 30px; text-align: center; }
+        .btn-filter { padding: 10px 20px; margin: 5px; cursor: pointer; border: none; background: #ddd; border-radius: 5px; }
+        .btn-filter.active { background: #ff4d4d; color: white; }
+
+        .resource-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px; 
+        }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .tag { background: #eee; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-right: 5px; }
+        
+        footer { text-align: center; padding: 20px; background: #333; color: white; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="pages/library.html">Bibliotecă</a>
+        <a href="pages/cafeteria.html">Cantină</a>
+        <a href="https://www.w3schools.com" target="_blank">Resurse Externe</a>
+    </nav>
+
+    <header class="hero">
+        <h1>Campus Info Hub</h1>
+        <p>Toate resursele universitare într-un singur loc.</p>
+        <br>
+        <a href="#resurse" style="color: white; text-decoration: underline;">Vezi lista de resurse</a>
+    </header>
+
+    <main class="container" id="resurse">
+        <div class="filter-section">
+            <h2>Filtrează Resurse</h2>
+            <button class="btn-filter active" onclick="filterData('all')">Toate</button>
+            <button class="btn-filter" onclick="filterData('Studiu')">Locuri Studiu</button>
+            <button class="btn-filter" onclick="filterData('Masă')">Masă</button>
+        </div>
+
+        <div id="resource-list" class="resource-grid">
+            </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Campus Info Hub. Realizat pentru Laborator Web.</p>
+    </footer>
+
+    <script>
+        let allResources = [];
+
+        async function loadResources() {
+            try {
+                const response = await fetch('./data/resources.json');
+                allResources = await response.json();
+                displayResources(allResources);
+            } catch (error) {
+                console.error("Eroare la încărcarea JSON:", error);
+                document.getElementById('resource-list').innerHTML = "<p>Eroare la încărcarea datelor.</p>";
+            }
+        }
+
+        function displayResources(data) {
+            const container = document.getElementById('resource-list');
+            container.innerHTML = "";
+
+            data.forEach(item => {
+                const tagsHTML = item.tags.map(tag => `<span class="tag">#${tag}</span>`).join('');
+                container.innerHTML += `
+                    <div class="card">
+                        <h3>${item.name}</h3>
+                        <p><strong>Tip:</strong> ${item.type}</p>
+                        <p><strong>Locație:</strong> ${item.location}</p>
+                        <p><strong>Program:</strong> ${item.program}</p>
+                        <div style="margin-top:10px;">${tagsHTML}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterData(type) {
+            document.querySelectorAll('.btn-filter').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.includes(type) || (type === 'all' && btn.innerText === 'Toate')) btn.classList.add('active');
+            });
+
+            if (type === 'all') {
+                displayResources(allResources);
+            } else {
+                const filtered = allResources.filter(r => r.type === type);
+                displayResources(filtered);
+            }
+        }
+
+        window.onload = loadResources;
+    </script>
+</body>
+</html>
